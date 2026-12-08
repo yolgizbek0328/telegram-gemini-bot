@@ -31,7 +31,15 @@ def telegram(method, data):
         timeout=30
     )
     response.raise_for_status()
-    return response.json()
+
+    result = response.json()
+
+    if not result.get("ok"):
+        raise RuntimeError(
+            f"Telegram API {method}: {result}"
+        )
+
+    return result
 
 
 def send_owner(text, keyboard=None):
@@ -112,6 +120,7 @@ def webhook():
         return jsonify({"ok": False}), 403
 
     update = request.get_json(silent=True) or {}
+        print("KELGAN UPDATE TURLARI:", list(update.keys()), flush=True)
 
     global owner_chat_id
 
