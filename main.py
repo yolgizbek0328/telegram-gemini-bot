@@ -241,6 +241,7 @@ def webhook():
             )
 
         except Exception as error:
+            print(f"XATOLIK: {error!r}", flush=True)
             send_owner(
                 "Xabarni qayta ishlashda xatolik yuz berdi. "
                 "Render loglarini tekshirish kerak."
