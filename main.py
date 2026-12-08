@@ -249,25 +249,20 @@ def webhook():
     return jsonify({"ok": True})
 
 
+# Gunicorn ishga tushganda webhookni sozlash
+if BOT_TOKEN and GEMINI_KEY and RENDER_URL:
+    telegram("setWebhook", {
+        "url": RENDER_URL.rstrip("/") + "/webhook",
+        "secret_token": WEBHOOK_SECRET,
+        "allowed_updates": [
+            "message",
+            "business_message",
+            "business_connection",
+            "callback_query"
+        ]
+    })
+
 if __name__ == "__main__":
-    if not BOT_TOKEN or not GEMINI_KEY:
-        raise RuntimeError(
-            "TELEGRAM_BOT_TOKEN va GEMINI_API_KEY "
-            "sozlanishi kerak."
-        )
-
-    if RENDER_URL:
-        telegram("setWebhook", {
-            "url": RENDER_URL.rstrip("/") + "/webhook",
-            "secret_token": WEBHOOK_SECRET,
-            "allowed_updates": [
-                "message",
-                "business_message",
-                "business_connection",
-                "callback_query"
-            ]
-        })
-
     app.run(
         host="0.0.0.0",
         port=int(os.environ.get("PORT", 10000))
